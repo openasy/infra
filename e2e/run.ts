@@ -12,7 +12,7 @@ const IMAGE = process.env.INFRA_IMAGE ?? "infra:dev";
 const AGENT_IMAGE = process.env.AGENT_IMAGE ?? "infra-agent:dev";
 const TARGET = process.env.TARGET_IMAGE ?? "openasy-infra-target:dev";
 // The BMC runs on the image infra-agent is built from, which is already there.
-const NODE_IMAGE = "node:26.12.0-trixie-slim";
+const NODE_IMAGE = "node:26.15-trixie-slim";
 const AGENT_DIR = process.env.AGENT_DIR ?? new URL("../../infra-agent", import.meta.url).pathname;
 const BASE = "http://localhost:18095";
 const PASSWORD = "correct horse battery staple";
