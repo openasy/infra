@@ -25,9 +25,35 @@ import {
   type Column,
   type ProductId,
 } from "@openasy/ui";
-import { AccountSettings, AuthGate, MembersSettings, SignInSettings, TokensSettings, useAccountMenu, useAuth, useInstallBrand } from "@openasy/auth/react";
+import {
+  AccountSettings,
+  AuditLog,
+  AuthGate,
+  BackupsSettings,
+  MembersSettings,
+  SignInSettings,
+  TokensSettings,
+  useAccountMenu,
+  useAuth,
+  useInstallBrand,
+} from "@openasy/auth/react";
 import colophon from "virtual:openasy-colophon";
-import { Bot, Boxes, Cpu, GitCompare, KeyRound, LayoutDashboard, LogIn, LogOut, Server, UserRound, Users, Network } from "lucide-react";
+import {
+  Bot,
+  Boxes,
+  Cpu,
+  DatabaseBackup,
+  GitCompare,
+  KeyRound,
+  LayoutDashboard,
+  LogIn,
+  LogOut,
+  Network,
+  ScrollText,
+  Server,
+  UserRound,
+  Users,
+} from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import type { Agent, AgentSetup, Change, Container, Host, ProductLink, Setup, Summary } from "./api.ts";
 import { AgentsPage } from "./agents.tsx";
@@ -52,6 +78,8 @@ export const PAGES = [
   "members",
   "signin",
   "tokens",
+  "audit-log",
+  "backups",
   "about",
 ] as const;
 type Page = (typeof PAGES)[number];
@@ -309,6 +337,8 @@ const SETTINGS = (t: T) =>
     members: [t("settings.members"), t("settings.membersText")],
     signin: [t("settings.signin"), t("settings.signinText")],
     tokens: [t("settings.tokens"), t("settings.tokensText")],
+    "audit-log": [t("product.auditLog"), t("product.auditLogDetail")],
+    backups: [t("product.backups"), t("product.backupsDetail")],
   }) as const;
 
 function Product() {
@@ -348,6 +378,8 @@ function Product() {
           { id: "members", label: t("product.members"), icon: Users },
           { id: "signin", label: t("product.signIn"), icon: LogIn },
           { id: "tokens", label: t("product.apiTokens"), icon: KeyRound },
+          { id: "audit-log", label: t("product.auditLog"), icon: ScrollText },
+          { id: "backups", label: t("product.backups"), icon: DatabaseBackup },
         ]
       : []),
     { id: "account", label: t("product.account"), icon: UserRound },
@@ -395,7 +427,7 @@ function Product() {
         <SetupPage call={call} />
       ) : page === "agents" ? (
         <AgentsPage call={call} />
-      ) : page === "account" || page === "members" || page === "signin" || page === "tokens" ? (
+      ) : page === "account" || page === "members" || page === "signin" || page === "tokens" || page === "audit-log" || page === "backups" ? (
         page !== "account" && !can("admin") ? (
           <EmptyState title={t("product.adminsOnly")}>{t("product.askAnAdminOfThis")}</EmptyState>
         ) : (
@@ -411,7 +443,19 @@ function Product() {
                 )
               }
             />
-            {page === "account" ? <AccountSettings /> : page === "members" ? <MembersSettings /> : page === "signin" ? <SignInSettings /> : <TokensSettings />}
+            {page === "account" ? (
+              <AccountSettings />
+            ) : page === "members" ? (
+              <MembersSettings />
+            ) : page === "signin" ? (
+              <SignInSettings />
+            ) : page === "tokens" ? (
+              <TokensSettings />
+            ) : page === "audit-log" ? (
+              <AuditLog />
+            ) : (
+              <BackupsSettings />
+            )}
           </>
         )
       ) : (
